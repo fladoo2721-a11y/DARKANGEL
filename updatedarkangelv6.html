@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>⚡ DARK ANGEL BUG</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0a0a0f;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:16px}
+.container{max-width:400px;width:100%}
+
+/* ====== HALAMAN UTAMA (STYLE TIKTOK) ====== */
+.main{background:linear-gradient(145deg,#0d0d1a,#05050f);border:2px solid #1a1a3a;border-radius:24px;padding:30px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.8)}
+.main .logo{font-size:3.5rem;text-shadow:0 0 40px rgba(100,100,255,0.2)}
+.main h1{font-size:1.6rem;background:linear-gradient(135deg,#6666ff,#9944ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.main .sub{color:#666;font-size:.65rem;letter-spacing:3px;margin-bottom:16px}
+.main .tag{color:#444;font-size:.55rem;margin-bottom:16px;border-bottom:1px solid #1a1a3a;padding-bottom:12px}
+.main .tag strong{color:#6666ff}
+
+/* ====== DEAR USERS ====== */
+.dear{background:#0a0a14;border:1px solid #1a1a3a;border-radius:16px;padding:20px 16px;margin-bottom:16px;text-align:left}
+.dear .title{color:#6666ff;font-size:.7rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.dear .content{color:#aaa;font-size:.8rem;line-height:1.8}
+.dear .content .highlight{color:#ff4466;font-weight:bold}
+.dear .footer-text{color:#666;font-size:.6rem;margin-top:10px;border-top:1px solid #1a1a3a;padding-top:10px}
+.dear .footer-text strong{color:#6666ff}
+
+/* ====== FORM LOGIN ====== */
+.field{margin-bottom:14px;text-align:left}
+.field label{color:#888;font-size:.6rem;text-transform:uppercase;display:block;margin-bottom:3px}
+.field input{width:100%;padding:12px 16px;background:#0a0a14;border:1px solid #1a1a3a;border-radius:12px;color:#fff;font-size:.9rem}
+.field input:focus{outline:none;border-color:#6666ff}
+.btn{width:100%;padding:14px;background:linear-gradient(135deg,#6666ff,#9944ff);border:0;border-radius:12px;font-weight:700;font-size:.95rem;color:#fff;cursor:pointer}
+.btn:hover{box-shadow:0 0 40px rgba(100,100,255,0.2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.err{color:#ff4466;font-size:.75rem;text-align:center;margin-top:8px;min-height:18px}
+.ft{text-align:center;color:#333;font-size:.5rem;margin-top:14px;border-top:1px solid #1a1a1a;padding-top:12px}
+.ft .time{color:#666}
+.sp{display:inline-block;width:14px;height:14px;border:2px solid #0a0a0a;border-top:2px solid #6666ff;border-radius:50%;animation:spin .8s linear infinite;margin-right:6px;vertical-align:middle}
+@keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+
+/* ====== DASHBOARD ====== */
+.dash{display:none;background:linear-gradient(145deg,#0d0d1a,#05050f);border:2px solid #6666ff;border-radius:24px;padding:24px 20px;box-shadow:0 20px 60px rgba(0,0,0,0.8);animation:slideIn 0.6s ease-out}
+@keyframes slideIn{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #6666ff;padding-bottom:10px;margin-bottom:15px;flex-wrap:wrap;gap:8px}
+.hd h1{font-size:1.1rem;background:linear-gradient(135deg,#6666ff,#9944ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hd .usr{display:flex;align-items:center;gap:8px}
+.hd .usr .bd{background:linear-gradient(135deg,#6666ff,#9944ff);color:#fff;padding:4px 14px;border-radius:20px;font-size:.65rem;font-weight:600}
+.hd .usr .lo{padding:4px 12px;background:#ff4466;color:#fff;border:0;border-radius:20px;font-weight:600;cursor:pointer;font-size:.6rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stats .card{background:linear-gradient(145deg,#0d0d1a,#05050f);border:1px solid #1a1a3a;border-radius:10px;padding:10px;text-align:center}
+.stats .card .num{font-size:1.2rem;font-weight:700;color:#6666ff}
+.stats .card .lbl{color:#666;font-size:.5rem;text-transform:uppercase;letter-spacing:1px}
+.greeting{background:#0a0a14;border:1px solid #1a1a3a;border-radius:12px;padding:12px;margin:10px 0;text-align:center}
+.greeting .dev{color:#666;font-size:.6rem}
+.greeting .dev strong{color:#6666ff}
+.panel{background:#0a0a14;border:1px solid #1a1a3a;border-radius:12px;padding:14px;margin:10px 0}
+.panel h3{color:#888;font-size:.65rem;text-transform:uppercase;letter-spacing:2px;border-bottom:1px solid #1a1a3a;padding-bottom:8px;margin-bottom:10px}
+.panel .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.panel .row label{color:#666;font-size:.55rem;text-transform:uppercase;min-width:50px;padding-top:5px}
+.panel .row input,.panel .row select,.panel .row textarea{flex:1;padding:7px 10px;background:#0a0a14;border:1px solid #1a1a3a;border-radius:8px;color:#fff;font-size:.75rem;min-width:70px}
+.panel .row input:focus,.panel .row select:focus,.panel .row textarea:focus{outline:none;border-color:#6666ff}
+.panel .row textarea{min-height:35px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.btn-p{background:linear-gradient(135deg,#6666ff,#9944ff);color:#fff}
+.btn-p:disabled{opacity:.5;cursor:not-allowed}
+.btn-d{background:#ff4466;color:#fff}
+.btn-w{background:#ffaa44;color:#0a0a0a}
+.btn-sm{padding:7px 14px;border:0;border-radius:8px;font-weight:600;font-size:.65rem;cursor:pointer;text-transform:uppercase;letter-spacing:1px}
+.bug-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.bug-grid .bug{background:#0a0a14;border:1px solid #1a1a3a;border-radius:6px;padding:4px 8px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:.3s}
+.bug-grid .bug:hover{border-color:#6666ff}
+.bug-grid .bug .n{font-size:.55rem;color:#aaa}
+.bug-grid .bug .ad{color:#6666ff;font-weight:700;font-size:.7rem}
+.term{background:#020208;border:1px solid #1a1a3a;border-radius:8px;padding:6px;max-height:80px;overflow-y:auto;font-size:.5rem;margin-top:8px}
+.term .ln{padding:2px 0;border-bottom:1px solid #0a0a0a}
+.term .pr{color:#9944ff}
+.term .s{color:#44ff88}
+.term .d{color:#ff4466}
+.term .i{color:#66ccff}
+.footer{text-align:center;color:#333;font-size:.35rem;margin-top:10px;padding-top:8px;border-top:1px solid #1a1a1a}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ====== HALAMAN UTAMA (STYLE TIKTOK) ====== -->
+<div class="main" id="mainPage">
+    <div class="logo">⚡</div>
+    <h1>DARK ANGEL</h1>
+    <div class="sub">BUG WHATSAPP TOOL</div>
+    <div class="tag">🔒 <strong>ENCRYPTED CONNECTION V.5.0</strong></div>
+
+    <!-- DEAR USERS (STYLE TIKTOK) -->
+    <div class="dear">
+        <div class="title">📢 DEAR USERS,</div>
+        <div class="content">
+            <p>We regret to inform you that <span class="highlight">WhatsApp Bug Tool</span> has been <span class="highlight">DISCONTINUED</span> in your region.</p>
+            <p style="margin-top:6px">Thank you for the time you have spent with us on the platform and for giving us the opportunity to bring a little bit of joy into your life.</p>
+        </div>
+        <div class="footer-text">
+            — <strong>DARK ANGEL TEAM</strong>
+        </div>
+    </div>
+
+    <!-- FORM LOGIN -->
+    <div class="field"><label>USERNAME ID</label><input type="text" id="u" placeholder="Enter username..."></div>
+    <div class="field"><label>SECURITY KEY</label><input type="password" id="p" placeholder="Enter security key..."></div>
+    <button class="btn" id="b" onclick="login()">⚡ INITIALIZE</button>
+    <div class="err" id="e"></div>
+    <div class="ft"><span class="time">🔒 ENCRYPTED CONNECTION V.5.0</span></div>
+</div>
+
+<!-- ====== DASHBOARD ====== -->
+<div class="dash" id="dash">
+    <div class="hd">
+        <h1>👿 DARK ANGEL</h1>
+        <div class="usr">
+            <span class="bd">👤 <span id="dUser">-</span></span>
+            <span class="bd" style="background:#ffaa00;color:#0a0a0a" id="roleBadge">-</span>
+            <button class="lo" onclick="logout()">🚪</button>
+        </div>
+    </div>
+
+    <div class="greeting">
+        <div class="dev">Welcome, <strong id="greetUser">-</strong> | <span id="roleDisplay">-</span></div>
+        <div style="color:#666;font-size:.55rem;margin-top:4px">🔗 Sender: <span style="color:#44ff88" id="senderStatus">● TERHUBUNG</span></div>
+    </div>
+
+    <div class="stats">
+        <div class="card"><div class="num">8</div><div class="lbl">Total Bugs</div></div>
+        <div class="card"><div class="num" id="sr">0%</div><div class="lbl">Success Rate</div></div>
+        <div class="card"><div class="num" id="ac">0</div><div class="lbl">Total Attack</div></div>
+    </div>
+
+    <div class="panel">
+        <h3>⚔️ ONE TAP, ONE DEAD</h3>
+        <div class="row"><label>📱 No</label><input type="text" id="tg" value="6281234567890"></div>
+        <div class="row"><label>💬 Pesan</label><textarea id="ms">👿 DARK ANGEL ATTACK! 😈</textarea></div>
+        <div class="row"><label>🔢 Bug</label>
+            <select id="md">
+                <option value="invisible">👻 INVISIBLE</option>
+                <option value="high">⚡ HIGH</option>
+                <option value="medium">⏳ MEDIUM</option>
+                <option value="crash">💀 CRASH</option>
+                <option value="x_combo">🔥 X COMBO</option>
+                <option value="bokep">🔞 BOKEP</option>
+                <option value="otp">📨 OTP</option>
+                <option value="aman">🛡️ AMAN</option>
+            </select>
+        </div>
+        <div class="row"><label>🔢 Jml</label><input type="number" id="cnt" value="20"></div>
+        <div class="btns">
+            <button class="btn-p btn-sm" id="ex" onclick="atk()">▶️ START</button>
+            <button class="btn-d btn-sm" onclick="clr()">🗑️</button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>📋 BUG LIST</h3>
+        <div class="bug-grid">
+            <div class="bug" onclick="sl('invisible')"><span class="n">👻 INVISIBLE</span><span class="ad">+</span></div>
+            <div class="bug" onclick="sl('high')"><span class="n">⚡ HIGH</span><span class="ad">+</span></div>
+            <div class="bug" onclick="sl('medium')"><span class="n">⏳ MEDIUM</span><span class="ad">+</span></div>
+            <div class="bug" onclick="sl('crash')"><span class="n">💀 CRASH</span><span class="ad">+</span></div>
+            <div class="bug" onclick="sl('x_combo')"><span class="n">🔥 X COMBO</span><span class="ad">+</span></div>
+            <div class="bug" onclick="sl('bokep')"><span class="n">🔞 BOKEP</span><span class="ad">+</span></div>
+            <div class="bug" onclick="sl('otp')"><span class="n">📨 OTP</span><span class="ad">+</span></div>
+            <div class="bug" onclick="sl('aman')"><span class="n">🛡️ AMAN</span><span class="ad">+</span></div>
+        </div>
+    </div>
+
+    <div class="term" id="tm">
+        <div class="ln"><span class="pr">DARKANGEL@root:~$</span> <span class="s">System ready.</span></div>
+    </div>
+    <div class="footer">👿 DARK ANGEL v6.0 | <span style="color:#ff4466;font-weight:700">⚠️ EDUKASI!</span> | 😈🖕</div>
+</div>
+
+</div>
+
+<script>
+// ====== AKUN ======
+const ACCOUNTS = [
+    { username: 'DEVELOPER', key: 'DARK2024', role: 'Developer' },
+    { username: 'OTAX', key: 'GANTENG123', role: 'CO FOUNDER' },
+    { username: 'DARKANGEL', key: 'DARKANGEL', role: 'Owner' }
+];
+
+// ====== LOGIN ======
+function login(){
+    const u = document.getElementById('u').value.trim().toUpperCase();
+    const p = document.getElementById('p').value.trim().toUpperCase();
+    const err = document.getElementById('e');
+    const btn = document.getElementById('b');
+
+    if(!u || !p){ err.textContent = '❌ Isi semua!'; return; }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="sp"></span> VERIFYING...';
+    err.textContent = '';
+
+    setTimeout(() => {
+        const found = ACCOUNTS.find(a => a.username === u && a.key === p);
+        if(found){
+            err.textContent = '✅ ACCESS GRANTED! Role: ' + found.role;
+            err.style.color = '#44ff88';
+            btn.innerHTML = '✅ WELCOME';
+            localStorage.setItem('daLogin', 'true');
+            localStorage.setItem('daUser', u);
+            localStorage.setItem('daRole', found.role);
+            setTimeout(() => {
+                document.getElementById('mainPage').style.display = 'none';
+                document.getElementById('dash').style.display = 'block';
+                document.getElementById('dUser').textContent = u;
+                document.getElementById('greetUser').textContent = u;
+                document.getElementById('roleBadge').textContent = found.role;
+                document.getElementById('roleDisplay').textContent = found.role;
+                out('👿 Welcome, '+u+'! ['+found.role+']','s');
+            }, 500);
+        } else {
+            err.textContent = '❌ ACCESS DENIED!';
+            err.style.color = '#ff4466';
+            btn.disabled = false;
+            btn.innerHTML = '⚡ INITIALIZE';
+        }
+    }, 800);
+}
+
+function logout(){
+    localStorage.removeItem('daLogin');
+    localStorage.removeItem('daUser');
+    localStorage.removeItem('daRole');
+    document.getElementById('mainPage').style.display = 'block';
+    document.getElementById('dash').style.display = 'none';
+    document.getElementById('b').disabled = false;
+    document.getElementById('b').innerHTML = '⚡ INITIALIZE';
+    document.getElementById('e').textContent = '';
+    document.getElementById('u').value = '';
+    document.getElementById('p').value = '';
+    if(iv){ clearInterval(iv); iv=null; r=false; }
+}
+
+document.addEventListener('keydown', e => {
+    if(e.key === 'Enter') login();
+});
+
+// ====== DASHBOARD ======
+let r=false, iv=null, st={atk:0,su:0,fa:0};
+const tm=document.getElementById('tm'), tg=document.getElementById('tg'), ms=document.getElementById('ms'), md=document.getElementById('md'), cnt=document.getElementById('cnt'), ex=document.getElementById('ex');
+
+function out(m,t='i'){
+    if(!tm)return;
+    const c={i:'#66ccff',s:'#44ff88',d:'#ff4466',w:'#ffaa44'};
+    const l=document.createElement('div');l.className='ln';
+    l.innerHTML=`<span class="pr">DARKANGEL@root:~$</span> <span style="color:${c[t]||'#aaa'}">${m}</span>`;
+    tm.appendChild(l); tm.scrollTop=tm.scrollHeight;
+}
+
+function sl(id){ md.value=id; out(`📌 ${id}`,'i'); }
+
+function upd(){
+    document.getElementById('ac').textContent = st.atk;
+    const total = st.atk || 1;
+    document.getElementById('sr').textContent = Math.round((st.su/total)*100)+'%';
+}
+
+function atk(){
+    if(r){ out('⚠️ Running!','w'); return; }
+    const t = tg.value.trim(), m = md.value, c = parseInt(cnt.value) || 10;
+    if(!t){ out('❌ Target kosong!','d'); return; }
+    ex.disabled=true; ex.innerHTML='<span class="sp"></span>';
+    out(`🚀 ${m} -> ${t}`,'s');
+    r=true; st.atk++; upd();
+    let s=0, su=0, fa=0;
+    const dl = {invisible:1500, high:300, medium:800, crash:200, x_combo:400, bokep:600, otp:500, aman:1000}[m] || 700;
+    iv = setInterval(() => {
+        if(s >= c){
+            clearInterval(iv); iv=null; r=false; ex.disabled=false; ex.innerHTML='▶️ START';
+            let msg = `✅ Selesai! Berhasil: ${su}, Gagal: ${fa}`;
+            let ty = 's';
+            if(su>0){ if(m==='crash') msg+=' 💀 CRASH!'; if(m==='x_combo') msg+=' 🔥 COMBO!'; ty='d'; }
+            out(msg,ty); upd(); return;
+        }
+        s++;
+        if(Math.random() > 0.12){
+            su++; st.su++;
+            let msg = `✅ [${s}/${c}] OK`;
+            let ty = 's';
+            if(s%3===0){ msg += ` 📱 ${m.toUpperCase()}!`; ty='d'; }
+            out(msg,ty);
+        } else {
+            fa++; st.fa++;
+            out(`❌ [${s}/${c}] Gagal`,'d');
+        }
+        upd();
+    }, dl);
+}
+
+function stp(){
+    if(iv){ clearInterval(iv); iv=null; r=false; ex.disabled=false; ex.innerHTML='▶️ START'; out('⏹️ Stopped!','w'); }
+    else { out('⚠️ Nothing!','w'); }
+}
+
+function clr(){
+    if(!tm)return;
+    tm.innerHTML='';
+    out('🗑️ Cleared','i');
+    out('👿 System ready.','s');
+}
+
+document.addEventListener('keydown', e => {
+    if(document.getElementById('dash').style.display !== 'none'){
+        if(e.key === 'Enter' && document.activeElement === ms) atk();
+        if(e.key === 'Escape') stp();
+    }
+});
+
+// ====== CHECK SESSION ======
+if(localStorage.getItem('daLogin') === 'true'){
+    const user = localStorage.getItem('daUser');
+    const role = localStorage.getItem('daRole');
+    if(user){
+        document.getElementById('mainPage').style.display = 'none';
+        document.getElementById('dash').style.display = 'block';
+        document.getElementById('dUser').textContent = user;
+        document.getElementById('greetUser').textContent = user;
+        document.getElementById('roleBadge').textContent = role || 'MEMBER';
+        document.getElementById('roleDisplay').textContent = role || 'MEMBER';
+        out('👿 Welcome back, '+user+'!','s');
+    }
+}
+
+console.log('👿 DARK ANGEL v6.0 - BUG WHATSAPP');
+console.log('🔑 AKUN DEVELOPER: DEVELOPER / DARK2024');
+console.log('🔑 AKUN OWNER: DARKANGEL / DARKANGEL');
+</script>
+</body>
+</html>
